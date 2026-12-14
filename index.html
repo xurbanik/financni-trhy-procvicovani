@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Procvičování otázek – 3. semestr</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <h1>Procvičování – 3. semestr</h1>
+      <p class="subtitle">Kompletní sada <span id="total-count">0</span> otázek z PDF</p>
+    </header>
+
+    <!-- Úvodní menu -->
+    <main id="menu-screen" class="card">
+      <h2>Vyber režim procvičování</h2>
+
+      <div class="mode-grid">
+        <div class="mode-box">
+          <h3>Od první po poslední</h3>
+          <p>Projdeš otázky přesně v pořadí, jak jdou za sebou v PDF.</p>
+          <div class="start-from-row">
+            <label for="start-index">Začít od otázky č.:</label>
+            <input type="number" id="start-index" min="1" value="1" />
+          </div>
+          <button id="btn-sequential" class="btn btn-primary">Spustit postupně</button>
+        </div>
+
+        <div class="mode-box">
+          <h3>Na přeskáčku</h3>
+          <p>Otázky se náhodně zamíchají pro efektivnější zkoušení.</p>
+          <div class="start-from-row">
+            <label for="random-limit">Počet otázek:</label>
+            <select id="random-limit">
+              <option value="all">Všechny</option>
+              <option value="15">15 otázek</option>
+              <option value="30">30 otázek</option>
+              <option value="50">50 otázek</option>
+            </select>
+          </div>
+          <button id="btn-random" class="btn btn-secondary">Spustit na přeskáčku</button>
+        </div>
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="shuffle-options" />
+        <span>Zamíchat i pořadí odpovědí v rámci každé otázky</span>
+      </label>
+    </main>
+
+    <!-- Kvízová obrazovka -->
+    <section id="quiz-screen" class="card hidden">
+      <div class="quiz-top">
+        <button id="btn-back-menu" class="btn-link">← Zpět do menu</button>
+        <div class="stats-pills">
+          <span class="pill" id="mode-badge">Postupně</span>
+          <span class="pill pill-good">✓ <strong id="score-correct">0</strong></span>
+          <span class="pill pill-bad">✗ <strong id="score-wrong">0</strong></span>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-info">
+          <span id="progress-text">Otázka 1 z 114</span>
+          <span id="source-meta">Původní str. 1</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="question-header">
+        <span id="question-type-badge" class="type-badge">Jedna správná odpověď</span>
+        <h2 id="question-text" class="question-text"></h2>
+      </div>
+
+      <div id="options-list" class="options-list"></div>
+
+      <div id="feedback-box" class="feedback-box hidden">
+        <div id="feedback-title" class="feedback-title"></div>
+        <div id="feedback-note" class="feedback-note"></div>
+      </div>
+
+      <div class="quiz-actions">
+        <button id="btn-check" class="btn btn-primary" disabled>Zkontrolovat odpověď</button>
+        <button id="btn-next" class="btn btn-secondary hidden">Další otázka →</button>
+      </div>
+    </section>
+
+    <!-- Výsledková obrazovka -->
+    <section id="result-screen" class="card hidden">
+      <h2>Hotovo!</h2>
+      <div class="result-score-circle">
+        <span id="final-percent">0 %</span>
+      </div>
+      <p id="final-summary" class="result-summary"></p>
+
+      <div class="result-actions">
+        <button id="btn-retry-wrong" class="btn btn-primary hidden">Procvičit jen chybné otázky</button>
+        <button id="btn-restart" class="btn btn-secondary">Zpět do menu</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
